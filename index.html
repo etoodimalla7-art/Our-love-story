@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Year in Review</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+         :root {
+            --primary-color: #ff6b8b;
+            --secondary-color: #ffd6e0;
+            --accent-color: #6a5af9;
+            --dark-color: #3a2c5a;
+            --light-color: #f9f5ff;
+            --text-color: #4a4a4a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-color);
+        }
+        
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Hero Section */
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="white" opacity="0.1"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .heart-beat {
+            animation: heartbeat 1.5s infinite;
+            color: var(--secondary-color);
+        }
+        
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+            5% {
+                transform: scale(1.1);
+            }
+            10% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.1);
+            }
+            20% {
+                transform: scale(1);
+            }
+        }
+        /* Timeline Section */
+        
+        .timeline-container {
+            position: relative;
+            padding: 50px 0;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+        }
+        
+        .timeline-item {
+            margin-bottom: 100px;
+            position: relative;
+            width: 100%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            padding-left: 60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+            padding-right: 60px;
+            text-align: right;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            left: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: -10px;
+        }
+        
+        .month-tag {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        /* Statistics Section */
+        
+        .stats-section {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        /* Gallery Section */
+        
+        .gallery-item {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        /* Final Message */
+        
+        .final-message {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--dark-color) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* Navigation */
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .navbar.scrolled {
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+        
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+        /* Custom scrollbar */
+        
+         ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+        /* Responsive adjustments */
+        
+        @media (max-width: 768px) {
+            .timeline-container::before {
+                left: 30px;
+            }
+            .timeline-content {
+                width: 85%;
+                margin-left: 60px !important;
+                padding-left: 30px !important;
+                text-align: left !important;
+            }
+            .timeline-content::before {
+                left: -40px !important;
+                right: auto !important;
+            }
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+        /* Progress bar */
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s;
+            transform: rotate(90deg);
+            transform-origin: 50% 50%;
+        }
+        /* Music Toggle Button */
+        
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: 0.3s ease;
+            z-index: 1000;
+        }
+        
+        #musicToggle:hover {
+            background: #d81b60;
+        }
+        /* Floating elements */
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 107, 139, 0.1);
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand cursive fs-2" href="#" style="color: var(--primary-color);">
+                <i class="fas fa-heart me-2"></i>Our Year
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline">Timeline</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats">Statistics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#message">Final Message</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Floating hearts -->
+        <div class="floating-heart" style="top: 20%; left: 10%;">❤️</div>
+        <div class="floating-heart" style="top: 30%; right: 15%;">❤️</div>
+        <div class="floating-heart" style="bottom: 20%; left: 20%;">❤️</div>
+        <div class="floating-heart" style="bottom: 30%; right: 10%;">❤️</div>
+        <div class="floating-heart" style="bottom: 30%; right: 10%;">❤️</div>
+
+
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="display-3 mb-4 cursive">Our Year in Review</h1>
+                    <p class="lead mb-4">A journey through 7 months of love, laughter, and unforgettable moments together.</p>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="heart-beat me-3">
+                            <i class="fas fa-heart fa-2x"></i>
+                        </div>
+                        <p class="mb-0"><span id="daysTogether" class="fw-bold fs-4">0</span> Days together and counting</p>
+                    </div>
+                    <a href="#timeline" class="btn btn-light btn-lg px-4 py-3">Explore Our Journey <i class="fas fa-arrow-down ms-2"></i></a>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="text-center">
+                        <div class="position-relative d-inline-block">
+                            <div class="rounded-circle overflow-hidden border-5 border-white shadow-lg" style="width: 400px; height: 400px;">
+                                <!-- Placeholder for couple image -->
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(45deg, var(--secondary-color), #ffafcc);">
+                                    <i class="fas fa-user-friends text-white" style="font-size: 8rem;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="cursive display-5 mb-3">Our Journey Month by Month</h2>
+                <p class="lead">Relive the special moments that made our year unforgettable</p>
+            </div>
+
+            <div class="timeline-container">
+                <!-- January -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-content">
+                        <div class="month-tag">January</div>
+                        <h3 class="mb-3">New Beginning</h3>
+                        <p class="mb-3">We started discussing things and getting to know about each other</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">300k_</div>
+                                    <div class="stat-label">Messages texted</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">0</div>
+                                    <div class="stat-label">Movies watched</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- February -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-content">
+                        <div class="month-tag">February</div>
+                        <h3 class="mb-3">Process continues</h3>
+                        <p class="mb-3">We continues discussing and getting to know each other. But you wwere still septic about US😅, we also started spending more time together</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">147</div>
+                                    <div class="stat-label">Messages texted</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">100M+</div>
+                                    <div class="stat-label">Time spend together</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- March -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-content">
+                        <div class="month-tag">March</div>
+                        <h3 class="mb-3">Our birthday</h3>
+                        <p class="mb-3">This was one of the most deceiving moments of our relationship. because it was your birthday, and mine. And also during this month, you had and accident and you got stolen all your stuff. And i was really worried about that, thats
+                            when i my feelings where more clear</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">10k</div>
+                                    <div class="stat-label">Messages</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">100k+</div>
+                                    <div class="stat-label">times spend together</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- April -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-content">
+                        <div class="month-tag">April</div>
+                        <h3 class="mb-3">Relationship starts getting serious</h3>
+                        <p class="mb-3">Our relationship started getting serious as we were spending more time together and talking about our future .</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">50k</div>
+                                    <div class="stat-label">Valuable moments</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">2</div>
+                                    <div class="stat-label">Unforgettable birthday</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- May -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-content">
+                        <div class="month-tag">May</div>
+                        <h3 class="mb-3">Relationship becomes official</h3>
+                        <p class="mb-3">We decided to make our relationship official and started planning for a future together.</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">100M +</div>
+                                    <div class="stat-label">Fun moments</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="small-stat">
+                                    <div class="stat-number">50+</div>
+                                    <div class="stat-label">Photos and videos taken</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add more months here... -->
+                </div>
+
+                <div class="text-center mt-5">
+                    <p class="lead">...and many more beautiful months together</p>
+                </div>
+            </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="cursive display-5 mb-3">By The Numbers</h2>
+                <p class="lead">A year of love in statistics</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 col-6 stat-item" data-aos="fade-up">
+                    <div class="stat-number" id="stat1">50+</div>
+                    <div class="stat-label">Moments Captured</div>
+                </div>
+                <div class="col-md-3 col-6 stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" id="stat2">50+</div>
+                    <div class="stat-label">Movies Watched</div>
+                </div>
+                <div class="col-md-3 col-6 stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" id="stat3">10</div>
+                    <div class="stat-label">Gifts shared</div>
+                </div>
+                <div class="col-md-3 col-6 stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" id="stat4">100M+</div>
+                    <div class="stat-label">Time spent together</div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="bg-white rounded p-4">
+                        <h4 class="mb-4">Our Top Activities</h4>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Revisions</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar" role="progressbar" style="width: 85%; background-color: var(--primary-color);"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Restaurants</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar" role="progressbar" style="width: 65%; background-color: var(--accent-color);"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Fun activities</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar" role="progressbar" style="width: 75%; background-color: var(--primary-color);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="bg-white rounded p-4">
+                        <h4 class="mb-4">Relationship Growth</h4>
+                        <div class="text-center">
+                            <svg width="200" height="200" class="mx-auto">
+                                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--primary-color)" stroke-width="15" stroke-linecap="round"/>
+                                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--primary-color)" stroke-width="15" stroke-dasharray="502" stroke-dashoffset="502" id="relationshipCircle"/>
+                                <text x="100" y="110" text-anchor="middle" font-size="24" font-weight="bold" fill="var(--dark-color)">100%</text>
+                                <text x="100" y="140" text-anchor="middle" font-size="14" fill="var(--dark-color)">Growth</text>
+
+                            </svg>
+                            <p class="mt-3 text-dark">Our love grew stronger every day</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="cursive display-5 mb-3">Memorable Moments</h2>
+                <p class="lead">A flashback into our happiest times together</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="gallery-item">
+                        <div class="gallery-img" style="background: linear-gradient(45deg, #ffafcc, #cdb4db);"></div>
+                        <div class="gallery-overlay">
+                            <image src="assests/WhatsApp Image 2025-12-31 at 5.32.34 PM.jpeg" alt="Couple Image" class="w-100 h-100 object-fit-cover"></image>
+                            <h5>School Moments</h5>
+                            <p>September - March 2025</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <div class="gallery-img" style="background: linear-gradient(45deg, #a2d2ff, #bde0fe);"></div>
+                        <div class="gallery-overlay">
+                            <video src="assests/WhatsApp Video 2025-12-31 at 5.32.24 PM (1).mp4"></video>
+                            <h5>Restaurant moments</h5>
+                            <p>June 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <div class="gallery-img" style="background: linear-gradient(45deg, #a2d2ff, #bde0fe);"></div>
+                        <div class="gallery-overlay">
+                            <video src="assests/WhatsApp Video 2025-12-31 at 5.32.31 PM.mp4"></video>
+                            <h5>Now we are Apart</h5>
+                            <p>July 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Final Message -->
+    <section id="message" class="final-message">
+        <div class="container">
+            <div class="message-box" data-aos="fade-up">
+                <h2 class="cursive display-4 mb-4">To My Love,</h2>
+                <p class="fs-5 mb-4">As we look back on this incredible year together, my heart overflows with gratitude for every moment we've shared.</p>
+                <p class="fs-5 mb-4">From quiet mornings with coffee to exciting adventures in new places, each day with you has been a gift. You've shown me what true love means—patient, kind, and unconditional.</p>
+                <p class="fs-5 mb-4">This year brought us closer in ways I never imagined. We've built memories that will last a lifetime, supported each other through challenges, and celebrated each other's victories.</p>
+                <p class="fs-5 mb-4">As we welcome the new year, I want you to know that my love for you grows stronger with each passing day. I can't wait to see what the next year holds for us.</p>
+                <p class="fs-5 mb-4">Thank you for being my partner, my best friend, and my greatest love.</p>
+                <h3 class="cursive mt-5">Forever Yours, Mi Carino❤️</h3>
+                <div class="heart-beat mt-4">
+                    <i class="fas fa-heart fa-3x"></i>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="mb-4">Share our love story</p>
+                <div class="d-flex justify-content-center">
+                    <a href="https://web.whatsapp.com/" class="btn btn-outline-light btn-lg mx-2"><i class="fas fa-share-alt me-2"></i> Share</a>
+                    <a href="#home" class="btn btn-light btn-lg mx-2"><i class="fas fa-redo me-2"></i> Relive Our Year</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark text-white text-center">
+        <div class="container">
+            <p class="mb-0">Made by <i class="fas fa-heart text-danger mx-1"></i> Mi Carino, to celebrate our love | © Our Year in Review 2025</p>
+        </div>
+    </footer>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+  <source src="assests/Tayc - Love Me (Official Video).mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">
+  🎵 Play Music
+</button>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Chart.js for statistics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        // Background music toggle
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = '🎵 Play Music';
+            } else {
+                bgMusic.play();
+                musicToggle.textContent = '🔊 Pause Music';
+            }
+            isPlaying = !isPlaying;
+        }
+        // Animated counters for statistics
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200; // The lower the slower
+
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target') ||
+                    (counter.id === 'stat1' ? 547 :
+                        counter.id === 'stat2' ? 78 :
+                        counter.id === 'stat3' ? 2540 :
+                        counter.id === 'stat4' ? 189 : 0));
+
+                const updateCount = () => {
+                    const count = parseInt(counter.innerText);
+                    const increment = Math.ceil(target / speed);
+
+                    if (count < target) {
+                        counter.innerText = count + increment;
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+
+                updateCount();
+            });
+        }
+
+        // Days together counter
+        function calculateDaysTogether() {
+            // Set your anniversary date here
+            const anniversary = new Date('2025-06-16');
+            const today = new Date();
+            const diffTime = Math.abs(today - anniversary);
+            const diffDays = Math.ceil(diffTime / (365 * 60 * 60 * 24));
+
+            document.getElementById('daysTogether').innerText = diffDays.toLocaleString();
+        }
+
+        // Animate relationship circle
+        function animateRelationshipCircle() {
+            const circle = document.getElementById('relationshipCircle');
+            const circumference = 2 * Math.PI * 80;
+
+            circle.style.strokeDasharray = `${circumference}`;
+            circle.style.strokeDashoffset = `${circumference}`;
+
+            // Animate to 100%
+            const offset = circumference - (10 / 100) * circumference;
+
+            setTimeout(() => {
+                circle.style.transition = 'stroke-dashoffset 2s ease-in-out';
+                circle.style.strokeDashoffset = offset;
+            }, 100);
+        }
+
+        // Check if element is in viewport for animation triggers
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Trigger animations when stats section comes into view
+        let statsAnimated = false;
+
+
+        function checkScroll() {
+            const statsSection = document.getElementById('stats');
+            if (isInViewport(statsSection) && !statsAnimated) {
+                animateCounters();
+                animateRelationshipCircle();
+                statsAnimated = true;
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateDaysTogether();
+
+            // Set initial values for counters
+            document.getElementById('stat1').innerText = '50';
+            document.getElementById('stat2').innerText = '40';
+            document.getElementById('stat3').innerText = '30';
+            document.getElementById('stat4').innerText = '20M+';
+
+            // Check scroll position for animations
+            window.addEventListener('scroll', checkScroll);
+            checkScroll(); // Check on load in case stats section is already visible
+        });
+    </script>
+</body>
+
+</html>
